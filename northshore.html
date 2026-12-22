@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buying a company is easy. Keeping its people is hard. An HR strategy case study</title>
+<meta name="description" content="Leading a group people strategy for an acquisition, then defending it alone in an executive panel.">
+<meta property="og:title" content="Buying a company is easy. Keeping its people is hard. An HR strategy case study">
+<meta property="og:description" content="Leading a group people strategy for an acquisition, then defending it alone in an executive panel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/northshore.html">
+<meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1A16">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--diesel:#257de0;--petrol:#f47230;--ev:#00b894;--track:#E4ECE8;--bg:#F2F5F3;--surface:#FFFFFF;--text:#13201B;--muted:#47564F;--line:#CFDAD4;--accent:#1F5C47;--accent-ink:#FFFFFF;--chip:#E4ECE8;--sq-l:#E9EFEA;--sq-d:#7FA392}
+.t-dark{--diesel:#338ced;--petrol:#e76624;--ev:#00a888;--track:#22332C;--bg:#0F1A16;--surface:#17241F;--text:#E8F0EC;--muted:#A7B8B0;--line:#2E4038;--accent:#8FD1B4;--accent-ink:#0F1A16;--chip:#1F302A;--sq-l:#2C4038;--sq-d:#1B2A24}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s ease,background-color .2s ease}
+.pill:hover{transform:translateY(-2px)}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ball{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.in{animation:rise .6s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+.marquee{display:flex;gap:12px;width:max-content;animation:slide 32s linear infinite}
+.calm *,.calm{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bar{transition:width .3s ease}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.lbl{font-size:14px;color:var(--muted)}
+</style>
+<style>.dc-ready .in{animation:none}</style>
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div class="{{rootClass}}" style="font-family: Figtree, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.55; overflow-x: hidden">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0">
+<a href="#top" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdul<span style="font-style: italic; color: var(--accent)">.</span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px">
+<a href="index.html#work" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">← All work</a>
+<button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px">{{toggleIcon}}</button>
+</nav>
+</header>
+
+<section id="top" style="padding: 56px 0 64px; display: grid; gap: 24px; max-width: 920px">
+<p class="mono in" style="margin: 0; font-size: 13px; color: var(--muted)">Case study, MSc Strategic Leadership and HR, 2026</p>
+<h1 class="serif in d1" style="margin: 0; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.02">Buying a company is easy. <span style="font-style: italic; color: var(--accent)">Keeping its people is the hard part.</span></h1>
+<p class="in d2" style="margin: 0; font-size: 20px; max-width: 62ch">An Indian engineering group was buying a struggling UK manufacturer, with 18 to 24 months to turn it round. I led a group of four to write the people strategy, owned performance and reward, then defended the plan on my own in an executive discussion.</p>
+<div class="in d3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px"><div class="panel" style="padding: 18px"><span class="lbl">My role</span><strong>Group leader, performance and reward, every figure</strong></div><div class="panel" style="padding: 18px"><span class="lbl">Group mark</span><strong>72%</strong></div><div class="panel" style="padding: 18px"><span class="lbl">My individual defence</span><strong>71%</strong></div><div class="panel" style="padding: 18px"><span class="lbl">Format</span><strong>Strategy report, then a live panel</strong></div></div>
+</section>
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The brief</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">Bharat Engineering Group (a university case, not a real company) wanted to buy Northshore Components, a UK supplier with an ageing leadership team, falling margins and a workforce that was 38% unionised. Only 48% of staff trusted their leaders.</p><p style="margin: 0; color: var(--muted)">Each of us owned one area of the plan: leadership, recruitment, performance and reward, and talent. As leader, I set the overall approach, integration rather than takeover, and wrote the introduction and conclusion that tie the four together.</p></div>
+</section>
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">My area: performance and reward</h2>
+<p style="margin: 0; max-width: 62ch">Northshore appraised people irregularly, with managers using different standards, and it showed in the numbers.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">82%</strong><span class="lbl">production efficiency, against an 88% industry benchmark</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">76%</strong><span class="lbl">machine use, against 85%</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">Pay + progress</strong><span class="lbl">the two reasons engineers gave for leaving, in exit interviews</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px"><div class="panel"><h3 style="margin: 0; font-size: 19px">One performance cycle for both companies</h3><p style="margin: 0; color: var(--muted)">Shared goals across output and development, reviewed every quarter and calibrated across both sites, built on the Balanced Scorecard (Kaplan and Norton, 1992). Appraisal measures performance; performance management improves it.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">Reward that is more than pay</h3><p style="margin: 0; color: var(--muted)">Benchmark pay against the UK market, and add recognition and clear career paths, using the total reward model (Armstrong and Brown, 2023). A pay rise alone fixes one of the two reasons engineers were leaving.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">The trade-off I weighed</h3><p style="margin: 0; color: var(--muted)">Harmonising reward could make the Indian side feel Northshore was getting special treatment. Research suggests people respond to fairness they can see more than to equal amounts, so being open about the benchmarking was the answer.</p></div></div>
+<figure style="margin: 0; display: grid; gap: 10px"><img src="./assets/hr-performance-cycle.jpg" alt="A four-step cycle: set shared KPIs, quarterly review, reward, development, around continuous improvement." width="1004" height="460" style="width: 100%; height: auto; border-radius: 16px; background: #FFFFFF; padding: 12px; box-sizing: border-box"><figcaption class="lbl">The performance cycle I designed for the report.</figcaption></figure>
+</section>
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<div style="display: grid; gap: 10px; max-width: 66ch"><h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Holding four plans together</h2>
+<p style="margin: 0; color: var(--muted)">Four people writing four sections tends to produce four separate essays. I built the figures and the conclusion to show one chain: trusted leaders make fair hiring acceptable, fairly hired people engage with shared goals, and retention keeps the gains.</p></div>
+<figure style="margin: 0; display: grid; gap: 10px"><img src="./assets/hr-synthesis.jpg" alt="Four boxes, leadership, recruitment, performance and talent, each with its main recommendation, all feeding into organisational performance." width="1600" height="600" style="width: 100%; height: auto; border-radius: 16px; background: #FFFFFF; padding: 12px; box-sizing: border-box"><figcaption class="lbl">How the four areas feed one result.</figcaption></figure>
+<p style="margin: 0; color: var(--muted); max-width: 62ch">The marker's verdict: a clear strategic narrative from introduction to conclusion, alternatives weighed rather than one answer pushed, and recommendations that answer the case.</p>
+</section>
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Defending it in the room</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">The second half was individual: a live executive discussion where each of us answered for the plan. I scored 71%. Writing a strategy and defending it under questions are different skills, and this module tested both.</p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What I would do differently</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">My real-world examples were the weak spot. Mobil's scorecard is a story from 1996, and one reward example rested on a press release written before the deal closed, which cannot show what happened after. The marker made the same point: examples presented as proof without asking whether they transfer.</p><p style="margin: 0; color: var(--muted)">Next time I would use fewer, more recent examples, each with one line on why it fits this case, and say more about how the plan gets implemented: who runs the quarterly reviews, and what happens when a union pushes back.</p></div>
+</section>
+<footer style="padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<a class="pill" href="index.html#work" style="border: 1.5px solid var(--line); background: var(--surface)">← Back to all work</a>
+<p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">Bharat Engineering and Northshore are fictional companies from a university case study.</p>
+</footer>
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: Theme.get() }; }
+  renderVals() {
+    const S = this.state;
+    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => { Theme.set(!S.dark); this.setState({ dark: !S.dark }); }, toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
+  }
+}
+mountDC(Component);
+requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add('dc-ready'); }, 1200); });
+</script>
+</body>
+</html>

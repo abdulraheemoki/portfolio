@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Google's AI eating the news? A research case study</title>
+<meta name="description" content="Framing why Reach plc lost 55% of its Google traffic, before anyone picks a fix.">
+<meta property="og:title" content="Is Google's AI eating the news? A research case study">
+<meta property="og:description" content="Framing why Reach plc lost 55% of its Google traffic, before anyone picks a fix.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/reach.html">
+<meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1A16">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--diesel:#257de0;--petrol:#f47230;--ev:#00b894;--track:#E4ECE8;--bg:#F2F5F3;--surface:#FFFFFF;--text:#13201B;--muted:#47564F;--line:#CFDAD4;--accent:#1F5C47;--accent-ink:#FFFFFF;--chip:#E4ECE8;--sq-l:#E9EFEA;--sq-d:#7FA392}
+.t-dark{--diesel:#338ced;--petrol:#e76624;--ev:#00a888;--track:#22332C;--bg:#0F1A16;--surface:#17241F;--text:#E8F0EC;--muted:#A7B8B0;--line:#2E4038;--accent:#8FD1B4;--accent-ink:#0F1A16;--chip:#1F302A;--sq-l:#2C4038;--sq-d:#1B2A24}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s ease,background-color .2s ease}
+.pill:hover{transform:translateY(-2px)}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ball{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.in{animation:rise .6s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+.marquee{display:flex;gap:12px;width:max-content;animation:slide 32s linear infinite}
+.calm *,.calm{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bar{transition:width .3s ease}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.lbl{font-size:14px;color:var(--muted)}
+</style>
+<style>.dc-ready .in{animation:none}</style>
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div class="{{rootClass}}" style="font-family: Figtree, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.55; overflow-x: hidden">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0">
+<a href="#top" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdul<span style="font-style: italic; color: var(--accent)">.</span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px">
+<a href="index.html#work" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">← All work</a>
+<button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px">{{toggleIcon}}</button>
+</nav>
+</header>
+
+<section id="top" style="padding: 56px 0 64px; display: grid; gap: 24px; max-width: 920px">
+<p class="mono in" style="margin: 0; font-size: 13px; color: var(--muted)">Case study, MSc Research Skills and Management Simulation, 2026. Part 1 of 2</p>
+<h1 class="serif in d1" style="margin: 0; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.02">Is Google's AI eating the news? <span style="font-style: italic; color: var(--accent)">Find out before you fix it.</span></h1>
+<p class="in d2" style="margin: 0; font-size: 20px; max-width: 62ch">Reach plc, the publisher behind the Mirror and the Express, lost more than half its Google traffic in a year. Everyone blamed AI search. I set out to frame the problem properly, so that managers fix the real cause, not the loudest one.</p>
+<div class="in d3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px">
+<div class="panel" style="padding: 18px"><span class="lbl">My role</span><strong>Sole researcher and presenter</strong></div>
+<div class="panel" style="padding: 18px"><span class="lbl">Sources</span><strong>Company results, the UK regulator, research</strong></div>
+<div class="panel" style="padding: 18px"><span class="lbl">Format</span><strong>Recorded presentation</strong></div>
+<div class="panel" style="padding: 18px"><span class="lbl">Mark</span><strong>80% (provisional)</strong></div>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; gap: 16px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Watch me present it</h2>
+<iframe src="https://www.youtube-nocookie.com/embed/EM3jepEtWgg?rel=0" title="Abdul presenting the Reach plc research problem" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width: 100%; max-width: 900px; aspect-ratio: 16 / 9; border: 0; border-radius: 20px; background: var(--surface)"></iframe>
+<a href="https://youtu.be/EM3jepEtWgg" class="lbl" style="min-height: 44px; display: inline-flex; align-items: center">Watch on YouTube ↗</a>
+</section>
+
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">How Reach makes money online</h2>
+<div style="display: grid; gap: 18px">
+<p style="margin: 0; max-width: 62ch">Reach gives news away free and sells the attention to advertisers. Much of that attention arrives through Google. Fewer clicks from Google means fewer page views, and fewer page views means less advertising money.</p>
+<div role="img" aria-label="Readers give clicks and attention to Reach in exchange for free news; Reach sells audience access to advertisers for ad revenue." style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; text-align: center">
+<div class="panel" style="padding: 16px"><strong>Readers</strong><span class="lbl">many via Google</span></div>
+<span class="mono lbl" style="font-size: 12px">clicks →<br>← free news</span>
+<div class="panel" style="padding: 16px; border-color: var(--accent)"><strong>Reach plc</strong><span class="lbl">Mirror, Express, MEN</span></div>
+<span class="mono lbl" style="font-size: 12px">audience →<br>← ad money</span>
+<div class="panel" style="padding: 16px"><strong>Advertisers</strong><span class="lbl">buy the audience</span></div>
+</div>
+<p class="lbl" style="margin: 0">A two-sided market, after Rochet and Tirole (2003).</p>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The problem in numbers</h2>
+<p style="margin: 0; color: var(--muted); max-width: 62ch">First half of 2026 against the first half of 2025, from Reach's own results and press coverage.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">−55%</strong><span class="lbl">Google referrals</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">−40%</strong><span class="lbl">page views on Reach's own sites</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">−11.4%</strong><span class="lbl">digital revenue, £61.1m to £54.2m</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">−25%</strong><span class="lbl">share price, roughly, after the results</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">220</strong><span class="lbl">editorial jobs to be cut</span></div>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<div style="display: grid; gap: 14px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The comparison I refused to oversell</h2>
+<p style="margin: 0; max-width: 62ch">The best study I found put the effect of Google's AI Overviews at about a 5% fall in clicks, on English Wikipedia. Reach lost 55%. It would have been easy to put the two side by side and imply AI did it. They cover different sites, countries and years, so I labelled them as not comparable and treated the gap as the question, not the answer.</p>
+<p style="margin: 0; color: var(--muted)">The marker singled this out: recognising the limits of the study, and keeping other explanations in play.</p>
+</div>
+<div class="panel">
+<h3 style="margin: 0; font-size: 19px">Two different falls</h3>
+<div style="display: grid; gap: 12px">
+<div style="display: grid; gap: 6px"><span class="lbl">Reach's Google referrals, all causes, H1 2026</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 24px; width: 82%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">55%</span></div></div>
+<div style="display: grid; gap: 6px"><span class="lbl">AI Overviews alone, English Wikipedia, 2024</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 24px; width: 7.5%; background: var(--muted); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">5%</span></div></div>
+</div>
+<p class="lbl" style="margin: 0">Different sites, countries and periods. Not directly comparable. Sources: Reach plc (2026); Khosravi and Yoganarasimhan (2026).</p>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<div style="display: grid; gap: 10px; max-width: 66ch">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Every possible cause, not just the popular one</h2>
+<p style="margin: 0; color: var(--muted)">A fishbone (Ishikawa) diagram, mapping what could sit behind the falling traffic.</p>
+</div>
+<div class="panel" style="border-color: var(--accent); justify-items: start"><span class="lbl">The symptom</span><strong style="font-size: 20px">Falling Google referrals and page views at Reach plc</strong></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<div class="panel"><h3 style="margin: 0; font-size: 18px; color: var(--accent)">Technology</h3><p style="margin: 0; color: var(--muted); font-size: 15px">Google's AI answers, such as AI Overviews</p><p style="margin: 0; color: var(--muted); font-size: 15px">Changes to Google Discover during 2025</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 18px; color: var(--accent)">External</h3><p style="margin: 0; color: var(--muted); font-size: 15px">Readers moving to video and social media for news</p><p style="margin: 0; color: var(--muted); font-size: 15px">Publishers have little say over how Google uses their content</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 18px; color: var(--accent)">Processes</h3><p style="margin: 0; color: var(--muted); font-size: 15px">Advertising income that depends on page volume</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 18px; color: var(--accent)">Resources</h3><p style="margin: 0; color: var(--muted); font-size: 15px">About 40,000 digital subscribers, a small base, so Google still matters</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 18px; color: var(--accent)">Management</h3><p style="margin: 0; color: var(--muted); font-size: 15px">A deliberate move away from volume toward original stories</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 18px; color: var(--accent)">People</h3><p style="margin: 0; color: var(--muted); font-size: 15px">220 editorial job cuts may mean fewer stories</p></div>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Why now</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch">
+<p style="margin: 0">From 3 December 2026, new rules from the UK competition regulator let publishers choose whether their content appears in Google's AI answers. Reach needs to know what is really driving the fall before it decides how to use that choice.</p>
+<p style="margin: 0; color: var(--muted)">Get the diagnosis wrong and managers spend money on the wrong fix while the real cause carries on.</p>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; gap: 18px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The research questions</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
+<div class="panel"><p style="margin: 0">How have AI Overviews affected whether UK readers click through to news sites since their UK launch in August 2024?</p></div>
+<div class="panel"><p style="margin: 0">How dependent is Reach on Google, and how has the fall hit its page views and advertising income?</p></div>
+<div class="panel"><p style="margin: 0">How much of the decline comes from AI Overviews, Discover changes, the shift to video, and Reach publishing fewer stories?</p></div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 88px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What comes next</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch">
+<p style="margin: 0">The marker's main challenge: make the diagnosis testable. What evidence would separate a fall in Google Search traffic from a fall in Google Discover traffic? And what should managers conclude if the public data can't tell them apart?</p>
+<p style="margin: 0; color: var(--muted)">That is where part 2 starts. I'll add it here once it is marked.</p>
+</div>
+</section>
+
+<footer style="padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<a class="pill" href="index.html#work" style="border: 1.5px solid var(--line); background: var(--surface)">← Back to all work</a>
+<p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">An independent analysis from public sources. Not work for or with Reach plc.</p>
+</footer>
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: Theme.get() }; }
+  renderVals() {
+    const S = this.state;
+    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => { Theme.set(!S.dark); this.setState({ dark: !S.dark }); }, toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
+  }
+}
+mountDC(Component);
+requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add('dc-ready'); }, 1200); });
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Were electric car sales falling? Not quite. A Power BI case study</title>
+<meta name="description" content="How I led a six-person analytics team, built a sustainability dashboard, and later found our headline finding was a calendar effect.">
+<meta property="og:title" content="Were electric car sales falling? Not quite. A Power BI case study">
+<meta property="og:description" content="How I led a six-person analytics team, built a sustainability dashboard, and later found our headline finding was a calendar effect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/ecodrive.html">
+<meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1A16">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--diesel:#257de0;--petrol:#f47230;--ev:#00b894;--track:#E4ECE8;--bg:#F2F5F3;--surface:#FFFFFF;--text:#13201B;--muted:#47564F;--line:#CFDAD4;--accent:#1F5C47;--accent-ink:#FFFFFF;--chip:#E4ECE8;--sq-l:#E9EFEA;--sq-d:#7FA392}
+.t-dark{--diesel:#338ced;--petrol:#e76624;--ev:#00a888;--track:#22332C;--bg:#0F1A16;--surface:#17241F;--text:#E8F0EC;--muted:#A7B8B0;--line:#2E4038;--accent:#8FD1B4;--accent-ink:#0F1A16;--chip:#1F302A;--sq-l:#2C4038;--sq-d:#1B2A24}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s ease,background-color .2s ease}
+.pill:hover{transform:translateY(-2px)}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ball{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.in{animation:rise .6s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+.marquee{display:flex;gap:12px;width:max-content;animation:slide 32s linear infinite}
+.calm *,.calm{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bar{transition:width .3s ease}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.lbl{font-size:14px;color:var(--muted)}
+</style>
+<style>.dc-ready .in{animation:none}</style>
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div class="{{rootClass}}" style="font-family: Figtree, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.55; overflow-x: hidden">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0">
+<a href="#top" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdul<span style="font-style: italic; color: var(--accent)">.</span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px">
+<a href="index.html#work" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">← All work</a>
+<button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px">{{toggleIcon}}</button>
+</nav>
+</header>
+
+<section id="top" style="padding: 56px 0 64px; display: grid; gap: 24px; max-width: 900px">
+<p class="mono in" style="margin: 0; font-size: 13px; color: var(--muted)">Case study, MSc Analytics for Operations and Logistics, 2026</p>
+<h1 class="serif in d1" style="margin: 0; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.02">Were electric car sales falling? <span style="font-style: italic; color: var(--accent)">Not quite.</span></h1>
+<p class="in d2" style="margin: 0; font-size: 20px; max-width: 60ch">A car dealer had to reach 80% electric sales by 2030. I led a group of six analysts and built the sustainability dashboard. We scored 85%. Months later I went back to the data and found our biggest finding came from the calendar, not the customers.</p>
+<div class="in d3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px">
+<div class="panel" style="padding: 18px"><span class="lbl">My role</span><strong>Group leader, sustainability dashboard</strong></div>
+<div class="panel" style="padding: 18px"><span class="lbl">Tool</span><strong>Power BI</strong></div>
+<div class="panel" style="padding: 18px"><span class="lbl">Data</span><strong>2,000 sales, Jan to Mar 2023</strong></div>
+<div class="panel" style="padding: 18px"><span class="lbl">Mark</span><strong>85%</strong></div>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The brief</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch">
+<p style="margin: 0">EcoDrive Motors is a fictional UK dealer, set by the university, selling diesel, petrol and electric cars across five cities. The government wants 80% of new car sales to be electric by 2030. Our job was to tell the board how the business was doing on sales, profit and the environment, in one Power BI report.</p>
+<p style="margin: 0; color: var(--muted)">I set the plan for the group, kept the six of us to one story, and built the third dashboard: emissions, fuel efficiency and progress toward the 2030 target.</p>
+</div>
+</section>
+
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What we told the board</h2>
+<p style="margin: 0; max-width: 62ch">Electric cars were the cleanest at about 67 g of CO₂ per km against 110 for diesel, but the least profitable at a 16% margin against 24%. And electric sales fell 20% from January to March. So we recommended a marketing push for electric cars.</p>
+<figure style="margin: 0; display: grid; gap: 10px; max-width: 880px">
+<img src="./assets/ecodrive-kpi3-original.jpg" alt="The sustainability dashboard as submitted: five headline cards, charts of emissions by fuel type, model and region, a sales mix donut, a monthly electric share line and a 2030 progress gauge." width="1600" height="1263" style="width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line)">
+<figcaption class="lbl">My dashboard as submitted. The marker liked it. Look at the gauge on the right.</figcaption>
+</figure>
+</section>
+
+<section class="reveal" style="display: grid; gap: 22px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What I found when I went back</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+<div class="panel" style="grid-column: 1 / -1; border-color: var(--accent)"><h3 style="margin: 0; font-size: 22px">The 20% fall was the calendar</h3><p style="margin: 0; color: var(--muted)">The data logs one sale an hour and stops on 25 March. March has 24 days of data, January has 31. Per day, electric sales did not fall: they rose about 2%. Our headline finding, and the recommendation built on it, came from month length.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">The gauge read zero</h3><p style="margin: 0; color: var(--muted)">The 2030 progress gauge showed 0.00 instead of 25%. It was the biggest chart on the page.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Emissions were stacked</h3><p style="margin: 0; color: var(--muted)">The model chart added g/km for diesel, petrol and electric together, so its axis ran to 400. Rates can't be added up.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Two units in one average</h3><p style="margin: 0; color: var(--muted)">"Average fuel efficiency 12.8" mixed km per litre with km per kWh. That number means nothing.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Text cut off</h3><p style="margin: 0; color: var(--muted)">The analysis box ran off the page. The marker flagged font sizes and empty space too.</p></div>
+</div>
+</section>
+
+<section id="dash" class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<div style="display: grid; gap: 10px; max-width: 70ch">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The dashboard, fixed</h2>
+<p style="margin: 0; color: var(--muted)">Rebuilt from the same 2,000 sales. Pick a city or a month. Averages are per car sold.</p>
+</div>
+
+<div style="display: grid; gap: 10px">
+<span class="lbl">City</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{regionChips}}" as="c" hint-placeholder-count="6"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.tap}}">{{c.label}}</button></sc-for>
+</div>
+<span class="lbl" style="margin-top: 6px">Month</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{monthChips}}" as="c" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.tap}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="panel"><span class="lbl">Electric share of cars sold</span><strong class="serif" style="font-size: 44px; line-height: 1">{{evShare}}</strong><span class="lbl">{{units}} cars sold in this view</span></div>
+<div class="panel"><span class="lbl">Gap to the 2030 target of 80%</span><strong class="serif" style="font-size: 44px; line-height: 1">{{gap}}</strong><span class="lbl">percentage points to close</span></div>
+<div class="panel"><span class="lbl">Average CO₂ per car sold</span><strong class="serif" style="font-size: 44px; line-height: 1">{{avgCo2}}</strong><span class="lbl">grams per km</span></div>
+</div>
+
+<div class="panel">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-size: 19px">Progress to 2030</h3><span class="lbl">{{evShare}} of 80%</span></div>
+<div role="img" aria-label="{{progressAria}}" style="position: relative; height: 28px; background: var(--track); border-radius: 999px">
+<div class="bar" style="{{progressStyle}}"></div>
+<div style="position: absolute; left: 80%; top: -6px; bottom: -6px; width: 2px; background: var(--text)"></div>
+</div>
+<div class="lbl" style="display: flex; justify-content: space-between"><span>0%</span><span style="margin-left: auto; margin-right: 18%">2030 target, 80%</span><span>100%</span></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px">
+<div class="panel">
+<div style="display: grid; gap: 6px"><h3 style="margin: 0; font-size: 19px">Electric cars sold, by month</h3><span class="lbl">{{monthNote}}</span></div>
+<div style="display: flex; gap: 8px"><button type="button" class="chip" aria-pressed="{{rawOn}}" onClick="{{showRaw}}">Monthly totals</button><button type="button" class="chip" aria-pressed="{{dayOn}}" onClick="{{showDay}}">Per day</button></div>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{monthBars}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center" title="{{b.tip}}"><span class="lbl">{{b.label}}</span><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="{{b.style}}"></div><span class="mono" style="font-size: 14px">{{b.val}}</span></div></div></sc-for>
+</div>
+</div>
+<div class="panel">
+<div style="display: grid; gap: 6px"><h3 style="margin: 0; font-size: 19px">CO₂ by city</h3><span class="lbl">Grams per km, average per car sold</span></div>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{regionBars}}" as="b" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px; align-items: center" title="{{b.tip}}"><span class="lbl">{{b.label}}</span><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="{{b.style}}"></div><span class="mono" style="font-size: 14px">{{b.val}}</span></div></div></sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px">
+<div class="panel">
+<div style="display: grid; gap: 6px"><h3 style="margin: 0; font-size: 19px">CO₂ by model and fuel</h3><span class="lbl">Grams per km, side by side, not stacked</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px" class="lbl"><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--diesel)"></span> Diesel</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--petrol)"></span> Petrol</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--ev)"></span> Electric</span></div>
+<div style="display: grid; gap: 2px">
+<sc-for list="{{modelBars}}" as="b" hint-placeholder-count="15"><div style="{{b.row}}" title="{{b.tip}}"><span class="lbl">{{b.label}}</span><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="{{b.style}}"></div><span class="mono" style="font-size: 13px">{{b.val}}</span></div></div></sc-for>
+</div>
+</div>
+<div class="panel">
+<div style="display: grid; gap: 6px"><h3 style="margin: 0; font-size: 19px">Fuel efficiency, in the right units</h3><span class="lbl">Petrol and diesel use litres, electric uses kWh, so they get separate scales</span></div>
+<div style="display: grid; gap: 10px">
+<span class="lbl" style="font-weight: 600; color: var(--text)">km per litre</span>
+<sc-for list="{{iceEff}}" as="b" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center"><span class="lbl">{{b.label}}</span><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="{{b.style}}"></div><span class="mono" style="font-size: 14px">{{b.val}}</span></div></div></sc-for>
+<span class="lbl" style="font-weight: 600; color: var(--text); margin-top: 10px">km per kWh</span>
+<sc-for list="{{evEff}}" as="b" hint-placeholder-count="1"><div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center"><span class="lbl">{{b.label}}</span><div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="{{b.style}}"></div><span class="mono" style="font-size: 14px">{{b.val}}</span></div></div></sc-for>
+</div>
+<p class="lbl" style="margin: 0">Electric CO₂ here comes from the dataset. Electric cars have no exhaust, so this reflects the electricity used to charge them.</p>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 88px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What it taught me</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch">
+<p style="margin: 0">Check the shape of the data before the story. One question, "how many days are in each month here?", would have changed our headline. Electric demand was steady. The real problem was the gap: about 25% electric today, 80% needed by 2030, with electric cars earning the lowest margin.</p>
+<p style="margin: 0">So the better advice was not "market electric cars because sales are falling". It was "electric demand is holding, but growing it threefold will cost margin, so plan pricing and costs now". A good mark doesn't mean the analysis is finished.</p>
+</div>
+</section>
+
+<footer style="padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<a class="pill" href="index.html#work" style="border: 1.5px solid var(--line); background: var(--surface)">← Back to all work</a>
+<p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">EcoDrive Motors is a fictional company from a university case study.</p>
+</footer>
+</div>
+</div>
+</template>
+<script>
+const ECO = {"R":["Birmingham","Edinburgh","Leeds","London","Manchester"],"M":["Model A","Model B","Model C","Model D","Model E"],"rows":[[0,0,0,0,36,6018.9,675.0],[0,0,0,1,47,2845.7,793.0],[0,0,0,2,39,4588.4,713.0],[0,0,0,3,80,10488.8,1351.0],[0,0,0,4,57,6548.1,1012.0],[0,0,2,0,25,2266.4,147.0],[0,0,2,1,70,5003.7,407.0],[0,0,2,2,47,2518.8,276.0],[0,0,2,3,25,2503.8,169.0],[0,0,2,4,63,2202.4,401.0],[0,0,1,0,118,15466.8,1578.0],[0,0,1,1,100,13400.8,1368.0],[0,0,1,2,122,15330.9,1650.0],[0,0,1,3,34,2738.6,426.0],[0,0,1,4,76,8821.2,1017.0],[0,1,0,0,101,9397.2,1795.0],[0,1,0,1,35,4614.8,602.0],[0,1,0,2,88,8782.2,1530.0],[0,1,0,3,76,12441.7,1225.0],[0,1,0,4,81,6602.5,1403.0],[0,1,2,0,39,1089.1,221.0],[0,1,2,1,61,757.5,353.0],[0,1,2,2,84,5856.2,515.0],[0,1,2,3,116,8024.4,674.0],[0,1,2,4,11,809.8,55.0],[0,1,1,0,169,19530.7,2290.0],[0,1,1,1,83,6774.8,1074.0],[0,1,1,2,69,4858.5,907.0],[0,1,1,3,64,5488.3,869.0],[0,1,1,4,79,12585.1,1052.0],[0,2,0,0,84,9304.9,1479.0],[0,2,0,1,64,8510.6,1135.0],[0,2,0,2,58,5704.6,960.0],[0,2,0,3,37,5957.5,656.0],[0,2,0,4,51,6164.9,892.0],[0,2,2,0,73,2990.5,406.0],[0,2,2,1,33,2936.7,194.0],[0,2,2,2,27,781.3,135.0],[0,2,2,3,51,4545.0,301.0],[0,2,2,4,15,814.2,92.0],[0,2,1,0,25,556.0,324.0],[0,2,1,1,26,3093.0,370.0],[0,2,1,2,89,12274.2,1233.0],[0,2,1,3,68,6231.6,940.0],[0,2,1,4,74,9157.0,1009.0],[1,0,0,0,71,6958.5,1183.0],[1,0,0,1,94,8905.1,1663.0],[1,0,0,2,100,10852.1,1768.0],[1,0,0,3,35,4550.9,627.0],[1,0,0,4,93,12041.8,1631.0],[1,0,2,0,25,2050.0,162.0],[1,0,2,1,64,5693.8,411.0],[1,0,2,2,86,4863.4,501.0],[1,0,2,3,72,4553.5,429.0],[1,0,2,4,42,4245.1,234.0],[1,0,1,0,96,9435.8,1277.0],[1,0,1,1,90,10276.7,1190.0],[1,0,1,2,122,10319.9,1623.0],[1,0,1,3,82,7687.0,1107.0],[1,0,1,4,106,7378.5,1409.0],[1,1,0,0,22,2453.1,356.0],[1,1,0,1,102,10361.2,1841.0],[1,1,0,2,44,6087.1,790.0],[1,1,0,3,68,5719.4,1166.0],[1,1,0,4,52,4236.5,962.0],[1,1,2,0,65,4836.1,392.0],[1,1,2,1,32,3152.4,206.0],[1,1,2,2,44,2161.8,267.0],[1,1,2,3,36,1604.4,219.0],[1,1,2,4,28,2177.2,169.0],[1,1,1,0,77,9913.4,1003.0],[1,1,1,1,91,10222.2,1262.0],[1,1,1,2,78,6205.2,993.0],[1,1,1,3,56,6549.8,785.0],[1,1,1,4,34,6294.3,476.0],[1,2,0,0,30,2228.5,512.0],[1,2,0,1,74,8038.2,1282.0],[1,2,0,2,89,10171.6,1535.0],[1,2,0,3,57,6740.6,976.0],[1,2,0,4,49,6390.7,878.0],[1,2,2,0,40,3160.7,232.0],[1,2,2,1,39,3001.0,205.0],[1,2,2,2,38,2407.4,216.0],[1,2,2,3,11,926.6,64.0],[1,2,2,4,50,3397.0,320.0],[1,2,1,0,88,9926.7,1195.0],[1,2,1,1,119,9071.0,1596.0],[1,2,1,2,100,10304.8,1329.0],[1,2,1,3,64,5605.3,884.0],[1,2,1,4,85,10003.4,1131.0],[2,0,0,0,92,10549.7,1538.0],[2,0,0,1,89,13112.0,1476.0],[2,0,0,2,74,9610.5,1418.0],[2,0,0,3,60,9168.2,978.0],[2,0,0,4,69,8182.7,1143.0],[2,0,2,0,57,4218.1,339.0],[2,0,2,1,80,5780.5,498.0],[2,0,2,2,53,3153.7,314.0],[2,0,2,3,39,3917.4,273.0],[2,0,2,4,30,2376.0,175.0],[2,0,1,0,117,15056.2,1624.0],[2,0,1,1,56,7483.1,751.0],[2,0,1,2,92,7265.0,1257.0],[2,0,1,3,78,11583.3,1090.0],[2,0,1,4,87,11428.4,1157.0],[2,1,0,0,59,6243.2,1054.0],[2,1,0,1,17,734.6,297.0],[2,1,0,2,59,4615.1,1088.0],[2,1,0,3,10,0.0,200.0],[2,1,0,4,75,8287.7,1259.0],[2,1,2,0,64,4428.5,402.0],[2,1,2,1,37,2840.4,244.0],[2,1,2,2,49,2554.0,292.0],[2,1,2,3,18,891.8,114.0],[2,1,2,4,51,3536.3,329.0],[2,1,1,0,152,14262.8,2051.0],[2,1,1,1,117,17331.1,1594.0],[2,1,1,2,81,10708.7,1148.0],[2,1,1,3,173,19107.0,2379.0],[2,1,1,4,60,6101.1,831.0],[2,2,0,0,37,6060.8,606.0],[2,2,0,1,33,5570.5,577.0],[2,2,0,2,67,2654.1,1160.0],[2,2,0,3,50,7389.4,890.0],[2,2,0,4,27,3169.2,442.0],[2,2,2,0,10,0.0,50.0],[2,2,2,1,44,3206.5,268.0],[2,2,2,2,77,4489.6,447.0],[2,2,2,3,61,4545.0,360.0],[2,2,2,4,40,3666.0,261.0],[2,2,1,0,83,10256.8,1119.0],[2,2,1,1,73,8448.1,1013.0],[2,2,1,2,82,7072.3,1078.0],[2,2,1,3,109,10018.2,1469.0],[2,2,1,4,137,18714.6,1836.0],[3,0,0,0,74,10678.7,1250.0],[3,0,0,1,66,7186.2,1109.0],[3,0,0,2,30,1958.0,600.0],[3,0,0,3,81,10220.2,1455.0],[3,0,0,4,82,11664.6,1394.0],[3,0,2,0,73,5468.8,437.0],[3,0,2,1,36,3055.1,214.0],[3,0,2,2,77,5696.5,455.0],[3,0,2,3,21,1873.2,119.0],[3,0,2,4,75,6404.4,453.0],[3,0,1,0,106,9138.0,1461.0],[3,0,1,1,114,14222.7,1541.0],[3,0,1,2,86,7081.0,1145.0],[3,0,1,3,99,7396.6,1309.0],[3,0,1,4,112,14199.5,1549.0],[3,1,0,0,84,11130.2,1426.0],[3,1,0,1,37,2871.0,617.0],[3,1,0,2,78,8579.7,1365.0],[3,1,0,3,40,4653.7,698.0],[3,1,0,4,44,4402.9,792.0],[3,1,2,0,58,4053.4,344.0],[3,1,2,1,50,3450.4,326.0],[3,1,2,2,42,1557.2,259.0],[3,1,2,3,14,1421.2,71.0],[3,1,2,4,49,2164.0,297.0],[3,1,1,0,83,9533.3,1102.0],[3,1,1,1,43,5713.4,607.0],[3,1,1,2,125,12918.8,1699.0],[3,1,1,3,82,9371.1,1092.0],[3,1,1,4,97,13830.8,1354.0],[3,2,0,0,53,5986.5,940.0],[3,2,0,1,15,1818.0,265.0],[3,2,0,2,35,3427.4,545.0],[3,2,0,3,78,10686.5,1426.0],[3,2,0,4,82,8462.8,1429.0],[3,2,2,0,48,2947.9,291.0],[3,2,2,1,26,2002.2,155.0],[3,2,2,2,46,3985.4,285.0],[3,2,2,3,23,1541.9,161.0],[3,2,2,4,71,4296.4,427.0],[3,2,1,0,62,5321.3,845.0],[3,2,1,1,65,5726.5,861.0],[3,2,1,2,100,11200.4,1334.0],[3,2,1,3,56,6181.8,749.0],[3,2,1,4,64,6959.1,947.0],[4,0,0,0,107,12052.2,1729.0],[4,0,0,1,46,5856.8,792.0],[4,0,0,2,39,4720.9,654.0],[4,0,0,3,75,8360.5,1393.0],[4,0,0,4,68,4204.4,1195.0],[4,0,2,0,88,6714.1,518.0],[4,0,2,1,58,3623.2,342.0],[4,0,2,2,72,4781.6,454.0],[4,0,2,3,61,3704.3,383.0],[4,0,2,4,69,4406.9,424.0],[4,0,1,0,101,12944.7,1385.0],[4,0,1,1,149,16968.4,2014.0],[4,0,1,2,82,7615.9,1147.0],[4,0,1,3,93,11254.4,1307.0],[4,0,1,4,122,13084.5,1692.0],[4,1,0,0,81,7925.1,1339.0],[4,1,0,1,56,2183.9,953.0],[4,1,0,2,33,2233.8,536.0],[4,1,0,3,52,4434.4,898.0],[4,1,0,4,32,1402.7,561.0],[4,1,2,0,47,2219.9,289.0],[4,1,2,1,57,3503.5,331.0],[4,1,2,2,52,4703.1,301.0],[4,1,2,3,37,1130.3,241.0],[4,1,2,4,88,5675.6,492.0],[4,1,1,0,152,15238.8,2076.0],[4,1,1,1,96,7568.2,1275.0],[4,1,1,2,122,13541.8,1628.0],[4,1,1,3,97,13970.8,1346.0],[4,1,1,4,74,11835.9,1003.0],[4,2,0,0,35,4173.8,636.0],[4,2,0,1,42,6215.3,671.0],[4,2,0,2,46,7402.8,741.0],[4,2,0,3,43,3566.0,769.0],[4,2,0,4,55,4919.6,947.0],[4,2,2,0,48,2864.9,300.0],[4,2,2,1,62,3939.7,379.0],[4,2,2,2,43,2979.5,237.0],[4,2,2,3,70,4777.1,440.0],[4,2,2,4,81,5869.1,502.0],[4,2,1,0,52,4581.4,775.0],[4,2,1,1,50,7749.1,631.0],[4,2,1,2,50,4284.8,687.0],[4,2,1,3,88,5921.5,1177.0],[4,2,1,4,62,5375.2,855.0]]};
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: Theme.get(), region: -1, month: -1, perDay: false }; }
+  renderVals() {
+    const S = this.state;
+    const R = ECO.R, M = ECO.M, rows = ECO.rows;
+    const days = [31, 28, 584 / 24];
+    const types = ['Diesel', 'Petrol', 'Electric'];
+    const tv = ['var(--diesel)', 'var(--petrol)', 'var(--ev)'];
+    const inR = (r) => S.region < 0 || r[0] === S.region;
+    const inM = (r) => S.month < 0 || r[1] === S.month;
+    const sel = rows.filter(r => inR(r) && inM(r));
+    const sum = (a, i) => a.reduce((t, r) => t + r[i], 0);
+    const units = sum(sel, 4);
+    const evU = sum(sel.filter(r => r[2] === 2), 4);
+    const share = units ? evU / units * 100 : 0;
+    const avg = units ? sum(sel, 5) / units : 0;
+    const bar = (pct, color, h) => `height: ${h || 22}px; width: ${Math.max(pct, 0.5).toFixed(1)}%; background: ${color}; border-radius: 0 4px 4px 0; min-width: 2px`;
+    const regionChips = [{ label: 'All cities', i: -1 }].concat(R.map((n, i) => ({ label: n, i }))).map(c => ({ label: c.label, on: S.region === c.i ? 'true' : 'false', tap: () => this.setState({ region: c.i }) }));
+    const monthChips = [{ label: 'All months', i: -1 }, { label: 'January', i: 0 }, { label: 'February', i: 1 }, { label: 'March (to 25th)', i: 2 }].map(c => ({ label: c.label, on: S.month === c.i ? 'true' : 'false', tap: () => this.setState({ month: c.i }) }));
+    const mv = [0, 1, 2].map(m => { const u = sum(rows.filter(r => inR(r) && r[1] === m && r[2] === 2), 4); return S.perDay ? u / days[m] : u; });
+    const mMax = Math.max(...mv) || 1;
+    const mNames = ['January', 'February', 'March'];
+    const monthBars = mv.map((v, m) => ({ label: mNames[m].slice(0, 3), val: S.perDay ? v.toFixed(1) + ' a day' : Math.round(v).toLocaleString('en-GB'), tip: mNames[m] + (m === 2 ? ', data ends 25 March' : ''), style: bar(v / mMax * 85, S.month < 0 || S.month === m ? 'var(--ev)' : 'var(--track)') }));
+    const change = (mv[2] / mv[0] - 1) * 100;
+    const monthNote = (S.perDay ? 'Per day, January to March: ' : 'Monthly totals, January to March: ') + (change >= 0 ? '+' : '') + change.toFixed(1) + '%. ' + (S.perDay ? 'Flat. Demand held.' : 'Looks like a fall, but March has only 24 days of data.');
+    const rStats = R.map((n, i) => { const rr = rows.filter(r => r[0] === i && inM(r)); const u = sum(rr, 4); return { n, i, v: u ? sum(rr, 5) / u : 0 }; }).sort((a, b) => a.v - b.v);
+    const regionBars = rStats.map(s => ({ label: s.n, val: s.v.toFixed(1), tip: s.n + ': ' + s.v.toFixed(1) + ' g/km', style: bar(s.v / 130 * 85, S.region < 0 || S.region === s.i ? 'var(--accent)' : 'var(--track)') }));
+    const modelBars = [];
+    M.forEach((mn, mi) => types.forEach((t, ti) => {
+      const rr = sel.filter(r => r[3] === mi && r[2] === ti); const u = sum(rr, 4); const v = u ? sum(rr, 5) / u : 0;
+      modelBars.push({ label: ti === 0 ? mn : '', val: v ? v.toFixed(0) : 'none', tip: mn + ', ' + t + ': ' + v.toFixed(1) + ' g/km', style: bar(v / 130 * 85, tv[ti], 14), row: `display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; ${ti === 0 && mi > 0 ? 'margin-top: 10px' : ''}` });
+    }));
+    const eff = (ti) => { const rr = sel.filter(r => r[2] === ti); const u = sum(rr, 4); return u ? sum(rr, 6) / u : 0; };
+    const iceEff = [0, 1].map(ti => ({ label: types[ti], val: eff(ti).toFixed(1), style: bar(eff(ti) / 20 * 85, tv[ti]) }));
+    const evEff = [{ label: 'Electric', val: eff(2).toFixed(1), style: bar(eff(2) / 8 * 85, tv[2]) }];
+    return {
+      rootClass: S.dark ? 't-dark' : 't-light',
+      toggle: () => { Theme.set(!S.dark); this.setState({ dark: !S.dark }); }, toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode',
+      regionChips, monthChips,
+      evShare: share.toFixed(1) + '%', gap: (80 - share).toFixed(1), avgCo2: avg.toFixed(1), units: units.toLocaleString('en-GB'),
+      progressStyle: `position: absolute; left: 0; top: 0; bottom: 0; width: ${share.toFixed(1)}%; background: var(--ev); border-radius: 999px`,
+      progressAria: 'Electric share ' + share.toFixed(1) + '% against a 2030 target of 80%',
+      monthBars, monthNote, rawOn: S.perDay ? 'false' : 'true', dayOn: S.perDay ? 'true' : 'false',
+      showRaw: () => this.setState({ perDay: false }), showDay: () => this.setState({ perDay: true }),
+      regionBars, modelBars, iceEff, evEff
+    };
+  }
+}
+mountDC(Component);
+requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add('dc-ready'); }, 1200); });
+</script>
+</body>
+</html>

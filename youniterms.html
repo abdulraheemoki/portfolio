@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOUniterms: a first-year marketing plan</title>
+<meta name="description" content="The marketing plan for my own idea: a guide to UK university terms for Nigerian students.">
+<meta property="og:title" content="YOUniterms: a first-year marketing plan">
+<meta property="og:description" content="The marketing plan for my own idea: a guide to UK university terms for Nigerian students.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/youniterms.html">
+<meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1A16">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--diesel:#257de0;--petrol:#f47230;--ev:#00b894;--track:#E4ECE8;--bg:#F2F5F3;--surface:#FFFFFF;--text:#13201B;--muted:#47564F;--line:#CFDAD4;--accent:#1F5C47;--accent-ink:#FFFFFF;--chip:#E4ECE8;--sq-l:#E9EFEA;--sq-d:#7FA392}
+.t-dark{--diesel:#338ced;--petrol:#e76624;--ev:#00a888;--track:#22332C;--bg:#0F1A16;--surface:#17241F;--text:#E8F0EC;--muted:#A7B8B0;--line:#2E4038;--accent:#8FD1B4;--accent-ink:#0F1A16;--chip:#1F302A;--sq-l:#2C4038;--sq-d:#1B2A24}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s ease,background-color .2s ease}
+.pill:hover{transform:translateY(-2px)}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ball{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.in{animation:rise .6s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+.marquee{display:flex;gap:12px;width:max-content;animation:slide 32s linear infinite}
+.calm *,.calm{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bar{transition:width .3s ease}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.lbl{font-size:14px;color:var(--muted)}
+</style>
+<style>.dc-ready .in{animation:none}</style>
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div class="{{rootClass}}" style="font-family: Figtree, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.55; overflow-x: hidden">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0">
+<a href="#top" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdul<span style="font-style: italic; color: var(--accent)">.</span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px">
+<a href="index.html#work" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">← All work</a>
+<button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px">{{toggleIcon}}</button>
+</nav>
+</header>
+
+<section id="top" style="padding: 56px 0 64px; display: grid; gap: 24px; max-width: 920px">
+<p class="mono in" style="margin: 0; font-size: 13px; color: var(--muted)">Case study, MSc Strategic Marketing and Entrepreneurship, 2026</p>
+<h1 class="serif in d1" style="margin: 0; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.02">Freshers week, but <span style="font-style: italic; color: var(--accent)">nobody explained the words.</span></h1>
+<p class="in d2" style="margin: 0; font-size: 20px; max-width: 62ch">Nigerian students arrive in the UK and meet a new language: modules, credits, extenuating circumstances, referrals. YOUniterms is my idea for a simple, familiar guide to it. This is its first-year marketing plan.</p>
+<div class="in d3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px"><div class="panel" style="padding: 18px"><span class="lbl">My role</span><strong>Sole author, my own business idea</strong></div><div class="panel" style="padding: 18px"><span class="lbl">Mark</span><strong>71%, a Distinction</strong></div><div class="panel" style="padding: 18px"><span class="lbl">Budget</span><strong>£5,000 for year one</strong></div><div class="panel" style="padding: 18px"><span class="lbl">Tools</span><strong>SWOT, 7Ps, PESTEL, Porter</strong></div></div>
+</section>
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The problem</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">International students feel more at home when their surroundings feel familiar, and many trust friends, family and WhatsApp groups over official university pages. For Nigerian students, one of the largest groups in the UK, that means a lot of guessing in the first few months.</p><p style="margin: 0; color: var(--muted)">YOUniterms explains UK university terms and systems simply, on the phone, in a way that feels familiar.</p></div>
+</section>
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What the market looked like</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px"><div class="panel"><h3 style="margin: 0; font-size: 19px">Low direct rivalry</h3><p style="margin: 0; color: var(--muted)">No UK brand seemed to offer this specifically for Nigerian students.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">High threat of substitutes</h3><p style="margin: 0; color: var(--muted)">ChatGPT, Google, university helpdesks, students' union WhatsApp groups and older friends all answer the same questions for free.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">Universities hold the power</h3><p style="margin: 0; color: var(--muted)">They own the accurate information, so the plan treats them as partners, not competitors.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">Free has to stay free</h3><p style="margin: 0; color: var(--muted)">Students are reluctant to pay, and data protection rules shape what can be collected.</p></div></div>
+</section>
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Three targets for year one</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">500</strong><span class="lbl">registered users, set just below the 522 a year a typical new SaaS company reaches</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">1</strong><span class="lbl">partnership with a top-10 UK university</span></div>
+<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">1,000</strong><span class="lbl">website visits a month, with 10% coming back</span></div>
+</div>
+</section>
+<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<div style="display: grid; gap: 14px"><h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">Where the £5,000 goes</h2>
+<p style="margin: 0; max-width: 52ch">Most of it goes where Nigerian students already are: Instagram, student ambassadors, and induction week. Partnerships with universities and societies build the trust a new brand can't buy.</p>
+<p style="margin: 0; color: var(--muted)">Months 1 to 2: build. Months 3 to 4: launch at induction. Months 5 to 9: outreach and content. Months 10 to 12: close the university deal and check the targets.</p></div>
+<div class="panel" style="gap: 10px"><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Digital adverts on Instagram</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 80%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£1,000</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Student ambassadors</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 48%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£600</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Content production</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 32%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£400</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">User experience improvements</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 32%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£400</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Light legal review</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 28%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£350</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Website and hosting</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 24%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£300</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Posters and QR cards</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 24%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£300</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">University outreach</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 24%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£300</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Student society partnerships</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 24%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£300</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">WhatsApp onboarding</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 20%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£250</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Search and analytics tools</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 16%; background: var(--accent); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£200</span></div></div><div style="display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center"><span class="lbl">Miscellaneous</span><div style="display: flex; align-items: center; gap: 10px"><div style="height: 18px; width: 48%; background: var(--line); border-radius: 0 4px 4px 0"></div><span class="mono" style="font-size: 14px">£600</span></div></div></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
+<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What I would do differently</h2>
+<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">My marker, Caron Kendall, gave three notes: the SWOT wasn't quite right, I spent too long explaining the models, and I needed more academic sources. All three were fair.</p><p style="margin: 0; color: var(--muted)">The SWOT is the one I'd fix first. Some points sat in the wrong box, and rising use of AI appears as an opportunity while my competitor analysis names ChatGPT as a free substitute. Both are true, and the plan should say which wins. Next time: less explaining what PESTEL is, more on what it means for YOUniterms, backed by research rather than reports.</p></div>
+</section>
+<footer style="padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<a class="pill" href="index.html#work" style="border: 1.5px solid var(--line); background: var(--surface)">← Back to all work</a>
+<p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">YOUniterms is a concept developed for an MSc assessment.</p>
+</footer>
+</div>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: Theme.get() }; }
+  renderVals() {
+    const S = this.state;
+    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => { Theme.set(!S.dark); this.setState({ dark: !S.dark }); }, toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
+  }
+}
+mountDC(Component);
+requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add('dc-ready'); }, 1200); });
+</script>
+</body>
+</html>
