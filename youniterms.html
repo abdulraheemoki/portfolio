@@ -11,10 +11,10 @@
 <meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/youniterms.html">
 <meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1A16">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .t-light{--diesel:#257de0;--petrol:#f47230;--ev:#00b894;--track:#E4ECE8;--bg:#F2F5F3;--surface:#FFFFFF;--text:#13201B;--muted:#47564F;--line:#CFDAD4;--accent:#1F5C47;--accent-ink:#FFFFFF;--chip:#E4ECE8;--sq-l:#E9EFEA;--sq-d:#7FA392}
@@ -43,6 +43,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
 .lbl{font-size:14px;color:var(--muted)}
 </style>
+<style>
+:root,.t-dark,.t-light{--bg:#000000;--surface:#0d0d0d;--text:#ffffff;--muted:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.14);--accent:#d6b48c;--accent-ink:#000000;--chip:#141414;--track:#1a1a1a;--sq-l:#2a2a2a;--sq-d:#151515}
+html,body{background:#000}
+#dc-root *{border-radius:0!important}
+#dc-root > *{font-family:Inter,sans-serif!important;background:#000!important}
+.serif{font-family:'Playfair Display',serif!important;font-weight:500!important}
+button[aria-label^="Switch to"]{display:none!important}
+.pill{border:1px solid rgba(255,255,255,0.65)!important;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;font-size:13px}
+a:focus-visible,button:focus-visible{outline:2px solid #d6b48c;outline-offset:3px}
+</style>
 <style>.dc-ready .in{animation:none}</style>
 <script src="dc.js"></script>
 </head>
@@ -53,9 +63,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
 
 <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0">
-<a href="#top" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdul<span style="font-style: italic; color: var(--accent)">.</span></a>
+<a href="index.html" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdulraheem Oki.</a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px">
 <a href="work.html" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">← All work</a>
+<a href="index.html" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">Home</a>
 <button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px">{{toggleIcon}}</button>
 </nav>
 </header>
@@ -101,10 +112,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 </template>
 <script>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { dark: Theme.get() }; }
+  constructor(p) { super(p); this.state = { dark: true }; }
   renderVals() {
     const S = this.state;
-    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => { Theme.set(!S.dark); this.setState({ dark: !S.dark }); }, toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
+    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => this.setState({ dark: !S.dark }), toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
   }
 }
 mountDC(Component);

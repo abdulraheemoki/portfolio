@@ -11,10 +11,10 @@
 <meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/martians.html">
 <meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1A16">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .t-light{--diesel:#257de0;--petrol:#f47230;--ev:#00b894;--track:#E4ECE8;--bg:#F2F5F3;--surface:#FFFFFF;--text:#13201B;--muted:#47564F;--line:#CFDAD4;--accent:#1F5C47;--accent-ink:#FFFFFF;--chip:#E4ECE8;--sq-l:#E9EFEA;--sq-d:#7FA392}
@@ -43,6 +43,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
 .lbl{font-size:14px;color:var(--muted)}
 </style>
+<style>
+:root,.t-dark,.t-light{--bg:#000000;--surface:#0d0d0d;--text:#ffffff;--muted:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.14);--accent:#d6b48c;--accent-ink:#000000;--chip:#141414;--track:#1a1a1a;--sq-l:#2a2a2a;--sq-d:#151515}
+html,body{background:#000}
+#dc-root *{border-radius:0!important}
+#dc-root > *{font-family:Inter,sans-serif!important;background:#000!important}
+.serif{font-family:'Playfair Display',serif!important;font-weight:500!important}
+button[aria-label^="Switch to"]{display:none!important}
+.pill{border:1px solid rgba(255,255,255,0.65)!important;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;font-size:13px}
+a:focus-visible,button:focus-visible{outline:2px solid #d6b48c;outline-offset:3px}
+</style>
 <style>.dc-ready .in{animation:none}</style>
 <script src="dc.js"></script>
 </head>
@@ -53,53 +63,57 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
 
 <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0">
-<a href="#top" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdul<span style="font-style: italic; color: var(--accent)">.</span></a>
+<a href="index.html" class="serif" style="font-size: 26px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Abdulraheem Oki.</a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px">
 <a href="work.html" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">← All work</a>
+<a href="index.html" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration: none">Home</a>
 <button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px">{{toggleIcon}}</button>
 </nav>
 </header>
 
-<section id="top" style="padding: 56px 0 64px; display: grid; gap: 24px; max-width: 920px">
+<section id="top" style="padding: 56px 0 48px; display: grid; gap: 22px; max-width: 920px">
 <p class="mono" style="margin: 0; font-size: 13px; color: var(--muted)">Case study, The Martians Brand, Lagos, 2020 to now</p>
-<h1 class="serif" style="margin: 0; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.02">We couldn't beat their apps. <span style="font-style: italic; color: var(--accent)">So we went where Lagos already was.</span></h1>
-<p style="margin: 0; font-size: 20px; max-width: 62ch">I co-founded The Martians, a delivery brand in Lagos, during the lockdown rush, and led every campaign. We had no app and no big budget, so we built the whole thing on WhatsApp and Instagram.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px"><div class="panel" style="padding: 18px"><span class="lbl">My role</span><strong>Co-founder, led every campaign</strong></div><div class="panel" style="padding: 18px"><span class="lbl">First three months</span><strong>1,900+ followers</strong></div><div class="panel" style="padding: 18px"><span class="lbl">After the launch campaigns</span><strong>1,000+ deliveries</strong></div><div class="panel" style="padding: 18px"><span class="lbl">Today</span><strong>Still delivering, with a cargo arm added</strong></div></div>
+<h1 class="serif" style="margin: 0; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.04">How I launched a Lagos delivery brand on WhatsApp, <span style="font-style: italic; color: var(--accent)">without an app.</span></h1>
+<p style="margin: 0; font-size: 20px; max-width: 60ch">I co-founded The Martians in 2020 and led all of its marketing. It is still delivering today.</p>
 </section>
-<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
-<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The problem</h2>
-<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">In early 2020, Lagos banned okada (motorbike taxis) from its major roads, and bikes could carry parcels but not passengers. Weeks later came the lockdown. Overnight, delivery became how people got food, groceries and everything else.</p><p style="margin: 0; color: var(--muted)">New delivery brands launched every week. The only playbooks belonged to funded, app-based players like Gokada and MAX, running at a scale we could not copy. We had no app, no budget and no customers.</p></div>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding-bottom: 72px">
+<div class="panel"><span class="lbl">The problem</span><strong style="font-size: 18px">Lockdown made everyone order delivery. Dozens of new brands appeared, and the big ones (Gokada, MAX) had apps and funding. We had neither.</strong></div>
+<div class="panel"><span class="lbl">What I did</span><strong style="font-size: 18px">Took orders on WhatsApp, paid big WhatsApp Status pages to advertise us, and posted daily on Instagram at rush hour.</strong></div>
+<div class="panel"><span class="lbl">What happened</span><strong style="font-size: 18px">1,900+ followers in three months, 1,000+ deliveries, and loyal customers who stayed when prices went up.</strong></div>
 </section>
-<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
-<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">The bet: WhatsApp first</h2>
-<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">We knew we could not compete with the big brands' apps, so we did not try. Lagos already ran on WhatsApp: people chatted, shopped and paid there every day. So we took delivery to where our customers already were. No app to download, no sign-up. Just message us.</p><p style="margin: 0; color: var(--muted)">Instagram turned out to be our strongest platform for reach. WhatsApp was where the orders happened.</p></div>
-</section>
+
 <section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
-<div style="display: grid; gap: 10px; max-width: 66ch"><h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What we offered</h2>
-<p style="margin: 0; color: var(--muted)">Two prices anyone could remember, and a way to make up for having no tracking map.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">₦1,000</strong><span class="lbl">within the mainland, or within the island</span></div>
-<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">₦1,500</strong><span class="lbl">across the bridge, island to mainland or back</span></div>
-<div class="panel"><strong class="serif" style="font-size: 44px; line-height: 1">Every hour</strong><span class="lbl">a WhatsApp update telling the customer where their rider was</span></div>
+<h2 class="serif" style="margin: 0; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05">What I did, step by step</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px">
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Ordering by WhatsApp</h3><p style="margin: 0; color: var(--muted)">No app to download. Customers messaged us, got a price and booked a rider in the same chat.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Reaching strangers through WhatsApp TVs</h3><p style="margin: 0; color: var(--muted)">WhatsApp only reaches your contacts, so we paid WhatsApp TVs: big Status accounts with thousands of viewers that sell ad slots. Each post put our number in front of new people.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Instagram every day, at rush hour</h3><p style="margin: 0; color: var(--muted)">A content calendar we stuck to. Most posts went out between 4pm and 8pm, when Lagos is stuck in traffic and on its phones. Instagram became our biggest channel.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Two prices anyone could remember</h3><p style="margin: 0; color: var(--muted)">₦1,000 within the mainland or within the island. ₦1,500 across the bridge.</p></div>
+<div class="panel"><h3 style="margin: 0; font-size: 19px">Rider updates every hour</h3><p style="margin: 0; color: var(--muted)">In 2020, live GPS tracking cost more than a new brand could spend. So we messaged each customer every hour with where their rider was.</p></div>
 </div>
-<p style="margin: 0; max-width: 62ch">The apps sold live tracking. We could not build that, so we did it by hand, in the place customers already used. Having no app became part of the offer.</p>
 </section>
+
 <section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
-<div style="display: grid; gap: 10px; max-width: 66ch"><h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">How we got the first 1,900</h2>
-<p style="margin: 0">No single trick, just discipline.</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px"><div class="panel"><h3 style="margin: 0; font-size: 19px">A calendar we stuck to</h3><p style="margin: 0; color: var(--muted)">We planned our content in advance and posted every day, on WhatsApp Status and Instagram.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">Posting in the traffic</h3><p style="margin: 0; color: var(--muted)">Most posts went out between 4pm and 8pm, when Lagos is leaving work and stuck in traffic, and the first thing people do is pick up their phones.</p></div><div class="panel"><h3 style="margin: 0; font-size: 19px">WhatsApp TVs</h3><p style="margin: 0; color: var(--muted)">To reach people who did not have our number yet, we paid WhatsApp TVs (big Status accounts in Nigeria that sell ad slots to their viewers) and kept doing it through the launch.</p></div></div>
+<h2 class="serif" style="margin: 0; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05">The results</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div class="panel"><strong class="serif" style="font-size: 48px; line-height: 1; color: var(--accent)">1,900+</strong><span class="lbl">followers in the first three months</span></div>
+<div class="panel"><strong class="serif" style="font-size: 48px; line-height: 1; color: var(--accent)">1,000+</strong><span class="lbl">deliveries after the launch campaigns</span></div>
+<div class="panel"><strong class="serif" style="font-size: 48px; line-height: 1; color: var(--accent)">2020 → now</strong><span class="lbl">still delivering, with a cargo arm, TM Logistics, added later</span></div>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; max-width: 760px">
-<figure style="margin: 0; display: grid; gap: 8px"><img src="./assets/tmb-fast-delivery.jpg" alt="The Martians Brand post: Fast Delivery Service at affordable prices, anywhere in Lagos." width="800" height="800" loading="lazy" style="width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block"><figcaption class="lbl">A later post, once we had added vans and errands.</figcaption></figure>
+<figure style="margin: 0; display: grid; gap: 8px"><img src="./assets/tmb-fast-delivery.jpg" alt="The Martians Brand post: Fast Delivery Service at affordable prices, anywhere in Lagos." width="800" height="800" loading="lazy" style="width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block"><figcaption class="lbl">A later post, after we added vans and errands.</figcaption></figure>
 <figure style="margin: 0; display: grid; gap: 8px"><img src="./assets/tmb-affordable.jpg" alt="The Martians Brand post: Fast Delivery, affordable prices, 24 hours ready to deliver." width="800" height="800" loading="lazy" style="width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block"><figcaption class="lbl">Price and speed, the two things we led with.</figcaption></figure>
 </div>
 </section>
-<section class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
-<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What was hard</h2>
-<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">The launch price won customers, but it was not sustainable. After the first three months we raised our prices a little. By then we had loyal customers, and most of them stayed.</p><p style="margin: 0; color: var(--muted)">Growth brought the next problem: to serve more people we needed more bikes and more riders, so recruitment became part of the marketing too. Later we added a cargo arm, TM Logistics.</p></div>
-</section>
-<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 72px; padding-bottom: 72px; align-items: start">
-<h2 class="serif" style="margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05">What I took from it</h2>
-<div style="display: grid; gap: 14px; max-width: 62ch"><p style="margin: 0">A launch price is a way to get people to try you, not a business model. Next time I would say from day one that it is a launch offer, so the rise feels planned rather than forced.</p><p style="margin: 0; color: var(--muted)">And the channel matters more than the budget. The brands with apps had money; we had a channel our customers already lived in.</p></div>
+
+<section class="reveal" style="display: grid; gap: 20px; padding-bottom: 72px">
+<h2 class="serif" style="margin: 0; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05">What was hard</h2>
+<ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px; max-width: 62ch">
+<li>₦1,000 won customers but lost money. After three months we raised prices a little; most customers stayed.</li>
+<li>More customers meant more bikes and riders, so recruiting riders became part of the marketing.</li>
+</ul>
+<p style="margin: 0; max-width: 62ch; color: var(--muted)">What I'd do differently: call the launch price a launch offer from day one, so the rise feels planned.</p>
 </section>
 <footer style="padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
 <a class="pill" href="work.html" style="border: 1.5px solid var(--line); background: var(--surface)">← Back to all work</a>
@@ -110,10 +124,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 </template>
 <script>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { dark: Theme.get() }; }
+  constructor(p) { super(p); this.state = { dark: true }; }
   renderVals() {
     const S = this.state;
-    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => { Theme.set(!S.dark); this.setState({ dark: !S.dark }); }, toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
+    return { rootClass: S.dark ? 't-dark' : 't-light', toggle: () => this.setState({ dark: !S.dark }), toggleIcon: S.dark ? '☀' : '☾', toggleLabel: S.dark ? 'Switch to light mode' : 'Switch to dark mode' };
   }
 }
 mountDC(Component);
