@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturne Studio — Abdulraheem Oki, digital marketer</title>
+<meta name="description" content="Abdulraheem Oki, digital marketer. A quiet monograph of campaigns, growth and analytics.">
+<meta property="og:title" content="Nocturne Studio — Abdulraheem Oki, digital marketer">
+<meta property="og:description" content="Abdulraheem Oki, digital marketer. A quiet monograph of campaigns, growth and analytics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulraheemoki.github.io/portfolio/preview/nocturne.html">
+<meta property="og:image" content="https://abdulraheemoki.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1014">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1014;--raise:#141C22;--bone:#EEF2F5;--muted:#94A3B8;--line:#2A3842;--mint:#5EEAD4;--ink:#0B1014}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:'Source Sans 3',sans-serif;font-size:17px;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.switch{position:sticky;top:0;z-index:20;background:#070B0E;border-bottom:1px solid var(--line)}
+.switch nav{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:nowrap;gap:4px 2px;overflow-x:auto}
+.switch a{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;color:var(--bone);font-size:14px;white-space:nowrap;flex:none}
+.switch a[aria-current="page"]{background:var(--mint);color:var(--ink);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:16px 0}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.6rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--muted)}
+.hero{display:grid;gap:28px;padding:12px 0 64px}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(280px,0.85fr);align-items:stretch;min-height:78vh}}
+h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(3.2rem,9vw,7.2rem);line-height:0.88;letter-spacing:-0.03em}
+h1 em{font-style:italic;color:var(--mint)}
+.dek{margin:22px 0 0;font-size:1.2rem;max-width:38ch}
+.role{margin:12px 0 0;color:var(--muted);max-width:42ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:transparent;color:var(--bone);text-decoration:none;font-weight:600}
+.btn.solid{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.frame{margin:0;background:var(--raise);min-height:420px}
+.frame img{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:center top}
+.frame figcaption{padding:10px 0 0;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:13px}
+section{padding:0 0 72px}
+h2{margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
+.muted{color:var(--muted)}
+.feature{display:grid;gap:14px;margin:0 0 18px;background:var(--raise);border:1px solid var(--line);overflow:hidden;text-decoration:none;color:inherit}
+@media (min-width:860px){.feature{grid-template-columns:1.1fr 0.9fr;min-height:320px}}
+.feature .shot{position:relative;min-height:220px;background:#0B1014}
+.feature img{width:100%;height:100%;min-height:220px;object-fit:contain;object-position:center;background:#0B1014}
+.feature .copy{padding:22px;display:grid;align-content:center;gap:8px}
+.when{margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.feature h3,.row h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2rem;line-height:1.05}
+.figure{margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.6rem);line-height:0.9;color:var(--mint)}
+.figure span{display:block;margin-top:6px;font-family:'Source Sans 3',sans-serif;font-size:1rem;color:var(--bone)}
+@media (hover:hover){
+.feature .copy p.reveal,.feature .figure{opacity:0.72}
+.feature:hover .copy p.reveal,.feature:hover .figure,.feature:focus-visible .copy p.reveal,.feature:focus-visible .figure{opacity:1}
+}
+.plist{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row>button{width:100%;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;text-align:left;background:transparent;border:0;padding:18px 0;min-height:64px}
+.row>button span.meta{color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:13px}
+.panel{display:none;padding:0 0 22px}
+.row.open .panel{display:grid;gap:14px}
+@media (min-width:800px){.row.open .panel{grid-template-columns:1.1fr 0.9fr;align-items:start}}
+.panel img{width:100%;border:1px solid var(--line);background:var(--raise)}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:600}
+.lbl{display:block;margin:0 0 4px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);font-weight:500}
+.group{margin:28px 0 10px;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500}
+.brands{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 8px}
+@media (min-width:800px){.brands{grid-template-columns:repeat(4,1fr)}}
+.brands figure{margin:0;border:1px solid var(--line);background:var(--raise);min-height:88px;display:grid;justify-items:center;align-content:center;gap:6px;padding:10px}
+.brands img{max-height:64px;width:auto;max-width:100%;object-fit:contain}
+.brands figcaption{font-size:13px;color:var(--muted);text-align:center}
+.campaigns{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:800px){.campaigns{grid-template-columns:repeat(4,1fr)}}
+.campaigns figure{margin:0}
+.campaigns img{width:100%;aspect-ratio:1/1;object-fit:contain;border:1px solid var(--line);background:var(--raise)}
+.campaigns figcaption{margin-top:6px;font-size:14px;color:var(--muted)}
+.study{display:grid;gap:10px;margin-top:16px}
+@media (min-width:760px){.study{grid-template-columns:1fr 1fr 1fr}}
+.study a{display:grid;gap:8px;text-decoration:none;background:var(--raise);border:1px solid var(--line);padding:10px}
+.study img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#0B1014}
+.study h3{margin:0;font-size:1.05rem}
+.study p{margin:0;color:var(--muted);font-size:14px}
+.tools{display:grid;gap:10px}
+@media (min-width:760px){.tools{grid-template-columns:1fr 1fr}}
+.tool{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:10px;background:var(--raise);border:1px solid var(--line);text-decoration:none;min-height:88px}
+.tool img,.tool .ph{width:96px;height:64px;object-fit:cover;object-position:top;background:#0B1014}
+.tool .ph{display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;padding:4px;font-family:'IBM Plex Mono',monospace}
+.tool h3{margin:0;font-size:1.15rem;font-family:'Source Sans 3',sans-serif;font-weight:600}
+.tool p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.ledger{width:100%;border-collapse:collapse}
+.ledger th,.ledger td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger th{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px;color:var(--muted)}
+blockquote{margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.25}
+cite{display:block;margin-top:12px;font-style:normal;color:var(--muted);font-family:'Source Sans 3',sans-serif;font-size:1rem}
+.writes a{display:grid;gap:4px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;min-height:44px}
+.writes span{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.off{display:grid;gap:12px}
+@media (min-width:700px){.off{grid-template-columns:1fr 1fr}}
+.off article{background:var(--raise);border:1px solid var(--line);padding:20px}
+.hello{padding:48px 0 56px;border-top:1px solid var(--line)}
+.copy-status{min-height:1.4em;margin:8px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:430px){.switch a{padding:0 8px;font-size:13px}}
+@media (max-width:389px){.wrap{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.feature .copy p.reveal,.feature .figure{opacity:1}}
+</style>
+</head>
+<body>
+<div class="switch">
+<nav aria-label="Preview directions">
+<a href="index.html">All 4</a>
+<a href="broadsheet.html">1. Broadsheet</a>
+<a href="nocturne.html" aria-current="page">2. Nocturne</a>
+<a href="swiss.html">3. Swiss</a>
+<a href="gallery.html">4. Gallery</a>
+</nav>
+</div>
+<header class="wrap top">
+<a class="brand" href="#top">Abdulraheem Oki</a>
+<nav class="nav" aria-label="Page">
+<a href="#work">Work</a>
+<a href="#tools">Tools</a>
+<a href="#record">Record</a>
+<a href="#hello">Hello</a>
+</nav>
+</header>
+<main>
+<section class="wrap hero" id="top">
+<div>
+<h1>Okay is average.<br>I'd rather be <em>Oki</em>.</h1>
+<p class="dek">Hi, I'm Abdulraheem Oki, Abdul to most. I make confusing things easy.</p>
+<p class="role">Digital marketer. Campaigns, growth and analytics, between London and Lagos.</p>
+<div class="actions">
+<a class="btn solid" href="../assets/Abdulraheem_Oki_CV.pdf" target="_blank" rel="noopener">View CV</a>
+<a class="btn" href="../assets/Abdulraheem_Oki_CV.pdf" download="Abdulraheem_Oki_CV.pdf">Download CV</a>
+<button class="btn" type="button" id="copyEmail">Copy email</button>
+<a class="btn" href="https://www.linkedin.com/in/abdoki">LinkedIn</a>
+</div>
+<p class="copy-status" id="copyStatus" role="status"></p>
+</div>
+<figure class="frame">
+<img src="../assets/portrait-lowkey.jpg" alt="Abdulraheem Oki in a navy suit and burgundy tie." width="691" height="864">
+<figcaption>Portrait, unbadged. Digital marketer.</figcaption>
+</figure>
+</section>
+
+<section class="wrap" id="about">
+<h2>What I do</h2>
+<p>I plan a campaign, run it on the channels people already use, then find out what actually worked. When the right tool doesn't exist, I build it.</p>
+<p class="muted">Launching a delivery brand on WhatsApp and Instagram in Lagos. Marketing a live Arabic school. Building the tool that shows which advert brought the customer.</p>
+</section>
+
+<section class="wrap" id="work">
+<h2>Featured work</h2>
+<a class="feature" href="../martians.html">
+<div class="shot"><img src="../assets/tmb-fast-delivery.jpg" alt="The Martians Brand post: fast delivery anywhere in Lagos." width="800" height="800"></div>
+<div class="copy">
+<p class="when">Year: 2020, Lagos</p>
+<h3>The Martians</h3>
+<p class="reveal"><span class="lbl">What I did</span>Instagram acquisition, WhatsApp ordering, and hourly live updates. £0 app budget during the 2020 lockdown, against funded apps such as Gokada and MAX.</p>
+<p class="lbl">Result</p>
+<p class="figure">1,900+<span>followers in 3 months, from zero. 1,000+ orders and deliveries.</span></p>
+</div>
+</a>
+<a class="feature" href="https://arabicwithnana.com">
+<div class="shot"><img src="../assets/awn-home.jpg" alt="Arabic with Nana home page." width="1280" height="800"></div>
+<div class="copy">
+<p class="when">Year: live, arabicwithnana.com</p>
+<h3>Arabic with Nana</h3>
+<p class="reveal"><span class="lbl">What I did</span>Brand launch, social campaigns, conversion flyers, and the public site for a live online Arabic school.</p>
+<p class="lbl">Result</p>
+<p class="figure">Live<span>website, free level test, and student classroom</span></p>
+</div>
+</a>
+<a class="feature" href="../ecodrive.html">
+<div class="shot"><img src="../assets/feat-ecodrive.jpg" alt="EcoDrive Power BI dashboard." width="1280" height="800"></div>
+<div class="copy">
+<p class="when">Year: 2026, University of Hertfordshire</p>
+<h3>Were electric car sales falling? Not quite.</h3>
+<p class="reveal"><span class="lbl">What I did</span>I led six analysts and built the sustainability dashboard, then found the headline came from the calendar.</p>
+<p class="lbl">Result</p>
+<p class="figure">85%<span>mark. The reported 20% fall was month length.</span></p>
+</div>
+</a>
+<a class="feature" href="https://abdulraheemoki.github.io/trusource/">
+<div class="shot"><img src="../assets/tool-truesource.jpg" alt="TrueSource start page." width="1280" height="800"></div>
+<div class="copy">
+<p class="when">Year: 2026, live tool</p>
+<h3>TrueSource</h3>
+<p class="reveal"><span class="lbl">What I did</span>Marketing verification: which poster or WhatsApp Status brought the chat and the order.</p>
+<p class="lbl">Result</p>
+<p class="figure">Cost per order<span>scans, chats and orders, no account needed</span></p>
+</div>
+</a>
+
+<h2 style="margin-top:36px">Open a case</h2>
+<p class="muted">Tap a row, or use it as a list. Each one opens the real pictures.</p>
+<div class="plist" id="plist">
+<article class="row">
+<button type="button" aria-expanded="false"><span><h3>The Martians</h3><span class="meta">2020, Lagos, delivery launch</span></span><span>Open</span></button>
+<div class="panel">
+<img src="../assets/tmb-affordable.jpg" alt="The Martians Brand post: fast delivery, affordable prices." width="800" height="800">
+<div>
+<p class="when">Year: 2020, Lagos</p>
+<p><span class="lbl">What I did</span>Instagram acquisition plus WhatsApp ordering and manual live-update campaigns, £0 app budget, 2020 lockdown. Gokada and MAX were the funded apps.</p>
+<p class="lbl">Result</p>
+<p class="figure">1,000+<span>deliveries after the launch campaigns</span></p>
+<a class="more" href="../martians.html">Read the case study</a>
+</div>
+</div>
+</article>
+<article class="row">
+<button type="button" aria-expanded="false"><span><h3>Arabic with Nana</h3><span class="meta">Live, brand and site</span></span><span>Open</span></button>
+<div class="panel">
+<img src="../assets/awn-home.jpg" alt="Arabic with Nana homepage." width="1280" height="800">
+<div>
+<p class="when">Year: live, Nigeria</p>
+<p><span class="lbl">What I did</span>Brand launch, social media marketing campaigns, conversion flyers and site.</p>
+<p class="lbl">Result</p>
+<p class="figure">Live<span>arabicwithnana.com</span></p>
+<a class="more" href="https://arabicwithnana.com">Visit the school</a>
+</div>
+</div>
+</article>
+<article class="row">
+<button type="button" aria-expanded="false"><span><h3>EcoDrive</h3><span class="meta">2026, Power BI</span></span><span>Open</span></button>
+<div class="panel">
+<img src="../assets/ecodrive-kpi3-original.jpg" alt="EcoDrive sustainability dashboard as submitted." width="1600" height="1263">
+<div>
+<p class="when">Year: 2026, University of Hertfordshire</p>
+<p><span class="lbl">What I did</span>Led six analysts, built the sustainability dashboard, then checked the headline against days in each month.</p>
+<p class="lbl">Result</p>
+<p class="figure">85%<span>and a finding that demand had not fallen</span></p>
+<a class="more" href="../ecodrive.html">Read the case study</a>
+</div>
+</div>
+</article>
+<article class="row">
+<button type="button" aria-expanded="false"><span><h3>TrueSource</h3><span class="meta">2026, marketing verification</span></span><span>Open</span></button>
+<div class="panel">
+<img src="../assets/tool-truesource.jpg" alt="TrueSource dashboard sample." width="1280" height="800">
+<div>
+<p class="when">Year: 2026, live</p>
+<p><span class="lbl">What I did</span>Built a free tool so a small business can see which advert brought WhatsApp customers.</p>
+<p class="lbl">Result</p>
+<p class="figure">Per order<span>cost, chat and scan, by advert</span></p>
+<a class="more" href="https://abdulraheemoki.github.io/trusource/">Try TrueSource</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<section class="wrap" id="campaigns">
+<h2>Campaign and brand work</h2>
+<p class="muted">Launch flyers, hotel social posts, event work and cover art.</p>
+<div class="brands" aria-label="Brands I marketed">
+<figure><img src="../assets/brand-tmb.jpg" alt="The Martians Brand logo" width="791" height="360" loading="lazy"><figcaption>The Martians Brand</figcaption></figure>
+<figure><img src="../assets/brand-tmt.jpg" alt="The Martians Tech logo" width="543" height="360" loading="lazy"><figcaption>The Martians Tech</figcaption></figure>
+<figure><img src="../assets/brand-awn.jpg" alt="Arabic with Nana logo" width="250" height="360" loading="lazy"><figcaption>Arabic with Nana</figcaption></figure>
+<figure><img src="../assets/brand-digprom.jpg" alt="Digprom logo" width="465" height="360" loading="lazy"><figcaption>Digprom</figcaption></figure>
+</div>
+<p class="group">The Martians Tech</p>
+<div class="campaigns">
+<figure><img src="../assets/flyer-techcareer.jpg" alt="Martians Tech career flyer." width="900" height="900" loading="lazy"><figcaption>Course launch, around 20 registered students</figcaption></figure>
+<figure><img src="../assets/flyer-japa.jpg" alt="Martians Tech japa flyer." width="900" height="900" loading="lazy"><figcaption>Skills campaign</figcaption></figure>
+<figure><img src="../assets/flyer-cloud.jpg" alt="Martians Tech cloud course flyer." width="875" height="1200" loading="lazy"><figcaption>Cloud course, 2024</figcaption></figure>
+<figure><img src="../assets/logo-tmt.jpg" alt="The Martians Tech mark" width="720" height="720" loading="lazy"><figcaption>Martians Tech mark</figcaption></figure>
+</div>
+<p class="group">The Wheatbaker and Kófí, Ikoyi</p>
+<div class="campaigns">
+<figure><img src="../assets/wb-celebration.jpg" alt="Wheatbaker holiday party flyer." width="800" height="999" loading="lazy"><figcaption>Corporate party</figcaption></figure>
+<figure><img src="../assets/wb-conference.jpg" alt="Wheatbaker conference package." width="800" height="800" loading="lazy"><figcaption>Conference package</figcaption></figure>
+<figure><img src="../assets/wb-team.jpg" alt="Wheatbaker hiring post." width="800" height="800" loading="lazy"><figcaption>Hiring post</figcaption></figure>
+<figure><img src="../assets/wb-kofi-open.jpg" alt="Kófí opening hours post." width="800" height="800" loading="lazy"><figcaption>Kófí, opening hours</figcaption></figure>
+<figure><img src="../assets/wb-kofi-open-dark.jpg" alt="Kófí opening post with food photos." width="800" height="800" loading="lazy"><figcaption>Kófí, open Monday to Sunday</figcaption></figure>
+<figure><img src="../assets/wb-kofi-igo.jpg" alt="Kófí post: I go to Kofi." width="800" height="800" loading="lazy"><figcaption>Kófí, I go to Kofi</figcaption></figure>
+<figure><img src="../assets/wb-kofi-afterwork.jpg" alt="Kófí afterwork vibes post." width="800" height="800" loading="lazy"><figcaption>Kófí, afterwork</figcaption></figure>
+<figure><img src="../assets/flyer-brunch.jpg" alt="Chef Kemi Sunday Brunch flyer." width="900" height="900" loading="lazy"><figcaption>Chef Kemi, Sunday brunch</figcaption></figure>
+</div>
+<p class="group">Ybeez</p>
+<div class="campaigns">
+<figure><img src="../assets/ybeez-lifestyle-cover.jpg" alt="Lifestyle by Ybeez cover." width="760" height="760" loading="lazy"><figcaption>Lifestyle, August 2025</figcaption></figure>
+<figure><img src="../assets/ybeez-rotey-cover.jpg" alt="Rotey by Ybeez cover." width="760" height="760" loading="lazy"><figcaption>Rotey, November 2025</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap" id="tools">
+<h2>Tools I built</h2>
+<p class="muted">Proof I build what marketing needs.</p>
+<div class="tools">
+<a class="tool" href="https://abdulraheemoki.github.io/trusource/"><img src="../assets/tool-truesource.jpg" alt="TrueSource start page." width="1280" height="800" loading="lazy"><div><h3>TrueSource</h3><p>What it solves: which advert brought the WhatsApp customer.</p></div></a>
+<a class="tool" href="https://abdulraheemoki.github.io/truesheet/"><img src="../assets/tool-truesheet.jpg" alt="TrueSheet start page." width="1280" height="800" loading="lazy"><div><h3>TrueSheet</h3><p>What it solves: messy spreadsheet in, clean dashboard and slides out.</p></div></a>
+<a class="tool" href="https://truecvfit.deyanjuoki.workers.dev"><img src="media/tool-truecvfit.jpg" alt="TrueCVFit start page." width="1280" height="800" loading="lazy"><div><h3>TrueCVFit</h3><p>What it solves: tailor a CV without adding anything untrue.</p></div></a>
+<a class="tool" href="https://trueref.deyanjuoki.workers.dev"><img src="../assets/tool-trueref.jpg" alt="TrueRef start page." width="1280" height="800" loading="lazy"><div><h3>TrueRef</h3><p>What it solves: citations checked against the reference list.</p></div></a>
+<a class="tool" href="https://abdulraheemoki.github.io/jobradar/"><img src="../assets/tool-jobradar.jpg" alt="JobRadar jobs page." width="1280" height="800" loading="lazy"><div><h3>JobRadar</h3><p>What it solves: entry-level jobs, updated daily.</p></div></a>
+<a class="tool" href="https://abdulraheemoki.github.io/scout-lab/"><img src="../assets/tool-scoutlab.jpg" alt="Scout Lab recruitment board." width="1280" height="800" loading="lazy"><div><h3>Scout Lab</h3><p>What it solves: who a football club should sign next.</p></div></a>
+<a class="tool" href="https://abdulraheemoki.github.io/lagos-desk/"><img src="media/tool-lagos-desk.jpg" alt="Lagos Desk jobs page." width="1280" height="800" loading="lazy"><div><h3>Lagos Desk</h3><p>What it solves: remote entry-level jobs from Lagos.</p></div></a>
+</div>
+<p class="group">Also live, study tools</p>
+<div class="study">
+<a href="https://ufd-trainer.github.io/ufd-trainer/"><img src="../assets/tool-ufd.jpg" alt="UFD trainer." width="1280" height="800" loading="lazy"><h3>UFD study tool</h3><p>What it solves: weak spots, then a timed mock.</p></a>
+<a href="https://abdulraheemoki.github.io/AOLM-STUDY-TOOL/AOLM_Study_Tool.html"><img src="../assets/tool-aolm.jpg" alt="AOLM study tool." width="1280" height="800" loading="lazy"><h3>AOLM study tool</h3><p>What it solves: analytics and operations revision.</p></a>
+<a href="https://abdulraheemoki.github.io/FA-STUDY-TOOL/"><img src="../assets/tool-fa.jpg" alt="FA study tool." width="1280" height="800" loading="lazy"><h3>FA study tool</h3><p>What it solves: financial accounting practice.</p></a>
+</div>
+</section>
+
+<section class="wrap" id="record">
+<h2>The record</h2>
+<table class="ledger">
+<thead><tr><th>When</th><th>Where</th><th>What</th></tr></thead>
+<tbody>
+<tr><td>2020</td><td>Lagos</td><td>Launch campaigns for The Martians. 1,900+ followers, 1,000+ deliveries.</td></tr>
+<tr><td>2021 to 2025</td><td>Lagos</td><td>Creative and Marketing Lead, The Martians Brand and Martians Tech. Wheatbaker and Kófí social posts.</td></tr>
+<tr><td>2019 to 2020</td><td>Ilorin</td><td>Digital marketing intern, then content support, Digprom.</td></tr>
+<tr><td>2026 to now</td><td>Hatfield</td><td>MSc Management with Digital Marketing, 79.5%. Student Representative of the Year.</td></tr>
+<tr><td>2026 to now</td><td>Live</td><td>Free tools for marketing, ops and study.</td></tr>
+<tr><td>2019 to 2021</td><td>Ilorin</td><td>HND Public Administration, Kwara State Polytechnic.</td></tr>
+</tbody>
+</table>
+<p class="muted">MSc case studies: <a href="../ecodrive.html">EcoDrive, 85%</a>, <a href="../youniterms.html">YOUniterms marketing plan, 71%</a>, <a href="../reach.html">Reach plc, 80% provisional</a>, <a href="../northshore.html">Northshore</a>.</p>
+<p class="muted">Press: <a href="https://www.nairaland.com/5390498/digprom-graduates-first-set-students">Digprom graduates first set of students</a>, <a href="https://web.facebook.com/theinformant247/posts/an-ilorin-based-fast-rising-digital-marketing-and-promotion-company-digprom-on-t/2471437269747749/">Digprom unveils new ambassador</a>.</p>
+</section>
+
+<section class="wrap" id="words">
+<h2>Kind words</h2>
+<blockquote>
+<p>His communication skills are excellent, and he has a natural ability to explain complex concepts in a clear and concise manner.</p>
+<cite>Ayobami Dunmoye, Chief Operating Officer, Digprom International. LinkedIn recommendation.</cite>
+</blockquote>
+</section>
+
+<section class="wrap" id="writing">
+<h2>Writing</h2>
+<p class="muted">Substack and Medium: life, marketing that gets measured, building things, and the odd football take.</p>
+<div class="writes">
+<a href="https://open.substack.com/pub/deyanjuuu/p/embracing-my-paradoxes"><span>Substack, August 2024</span><strong>Embracing My Paradoxes</strong></a>
+<a href="https://open.substack.com/pub/deyanjuuu/p/how-did-we-get-here"><span>Substack, May 2024</span><strong>How did we get here?</strong></a>
+<a href="https://medium.com/@okiabdulraheem/2019-kopa-trophy-award-nominees-4b5dd4426ae8"><span>Medium, football, October 2019</span><strong>2019 Kopa Trophy Nominees</strong></a>
+</div>
+<p><a class="more" href="https://deyanjuuu.substack.com">Read it all on Substack</a></p>
+</section>
+
+<section class="wrap" id="off">
+<h2>Off the clock</h2>
+<div class="off">
+<article><h3>Glory Glory Man United</h3><p class="muted">Win, lose or the usual chaos. Favourite: Paul Pogba. Outside United: Neymar, always.</p></article>
+<article><h3>Chess</h3><p class="muted">White to move and mate in one: rook from e1 to e8.</p></article>
+</div>
+</section>
+
+<footer class="wrap hello" id="hello">
+<h2>Say hello.</h2>
+<div class="actions">
+<a class="btn solid" href="mailto:deyanjuoki@outlook.com">deyanjuoki@outlook.com</a>
+<a class="btn" href="https://www.linkedin.com/in/abdoki">LinkedIn</a>
+<a class="btn" href="../assets/Abdulraheem_Oki_CV.pdf" download="Abdulraheem_Oki_CV.pdf">Download CV</a>
+</div>
+<p class="muted">Abdulraheem Oki, digital marketer.</p>
+</footer>
+</main>
+<script>
+(function(){
+  document.querySelectorAll('#plist .row > button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var row=btn.parentElement;
+      var open=row.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.lastElementChild.textContent=open?'Close':'Open';
+    });
+  });
+  var btn=document.getElementById('copyEmail');
+  var status=document.getElementById('copyStatus');
+  btn.addEventListener('click',function(){
+    var email='deyanjuoki@outlook.com';
+    function ok(){btn.textContent='Email copied';status.textContent='Copied deyanjuoki@outlook.com';setTimeout(function(){btn.textContent='Copy email';status.textContent='';},2500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(ok,function(){window.location.href='mailto:'+email;});}
+    else{window.location.href='mailto:'+email;}
+  });
+})();
+</script>
+</body>
+</html>
