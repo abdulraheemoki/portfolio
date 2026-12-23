@@ -119,7 +119,19 @@ h2{margin:0 0 22px;font-family:'Playfair Display',serif;font-weight:500;font-siz
 }
 @media (max-width:389px){.wrap,.headinner,.hero-copy{padding-left:14px;padding-right:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.quote{max-width:860px}.quote blockquote{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.2}.quote blockquote::before{content:"\201C";color:var(--gold)}.quote blockquote::after{content:"\201D";color:var(--gold)}.quote figcaption{margin-top:20px;color:var(--mute)}.quote figcaption strong{color:var(--white);font-weight:600}.quote a{color:var(--gold)}
+.tcard{margin-top:40px;border:1px solid var(--line);background:#0b0b0b;padding:clamp(28px,5vw,56px);max-width:920px}
+.tslide{margin:0}.tslide blockquote{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.25;min-height:5.2em}
+.tslide figcaption{margin-top:32px;display:flex;align-items:center;gap:16px;color:var(--mute);line-height:1.5}
+.tslide figcaption strong{color:var(--white);font-weight:600}
+.tini{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:15px;letter-spacing:.06em}
+.tnav{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.tdots{display:flex;gap:4px}.tdot{width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
+.tdot::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .2s}
+.tdot[aria-current="true"]::after{background:var(--gold)}
+.tbtns{display:flex;gap:12px}.tbtn{min-height:44px;padding:0 22px;border:1px solid rgba(255,255,255,.4);background:none;color:var(--white);font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.tbtn:hover{border-color:var(--gold);color:var(--gold)}.tbtn:focus-visible,.tdot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tfoot{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;color:var(--mute);font-size:14px}.tfoot a{color:var(--gold)}
+@media (max-width:600px){.tslide blockquote{min-height:7.5em}}
 </style>
 </head>
 <body>
@@ -290,16 +302,32 @@ h2{margin:0 0 22px;font-family:'Playfair Display',serif;font-weight:500;font-siz
 
 <section id="words">
 <div class="wrap">
-<figure class="quote" style="margin:0">
-<blockquote>His communication skills are excellent, and he has a natural ability to explain complex concepts in a clear and concise manner.</blockquote>
-<figcaption><strong>Ayobami Dunmoye</strong>, Chief Operating Officer, <a href="https://digprom.net/" target="_blank" rel="noopener">Digprom</a>. <a href="https://www.linkedin.com/in/abdoki/details/recommendations/" target="_blank" rel="noopener">Read the full recommendation on LinkedIn</a></figcaption>
-</figure>
-<figure class="quote" style="margin:56px 0 0">
-<blockquote>He doesn't just understand people; he builds solutions for them.</blockquote>
-<figcaption><strong>Chandravali Tester</strong>, Programme Lead, MSc Management, Hertfordshire Business School. <a href="https://www.linkedin.com/in/abdoki/details/recommendations/" target="_blank" rel="noopener">Read the full recommendation on LinkedIn</a></figcaption>
-</figure>
+<p class="section-kicker">Recommendations</p>
+<h2>In their words.</h2>
+<div class="tcard" aria-roledescription="carousel" aria-label="Recommendations">
+<div class="tslides" aria-live="polite"><figure class="tslide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+<blockquote>&ldquo;His communication skills are excellent, and he has a natural ability to explain complex concepts in a clear and concise manner.&rdquo;</blockquote>
+<figcaption><span class="tini" aria-hidden="true">AD</span><span><strong>Ayobami Dunmoye</strong><br>Chief Operating Officer, Digprom</span></figcaption>
+</figure><figure class="tslide" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
+<blockquote>&ldquo;What makes Abdul particularly well-suited for marketing is his blend of analytical insight, empathy, and innovation. He doesn't just understand people; he builds solutions for them.&rdquo;</blockquote>
+<figcaption><span class="tini" aria-hidden="true">CT</span><span><strong>Chandravali Tester</strong><br>Programme Lead, MSc Management, Hertfordshire Business School</span></figcaption>
+</figure></div>
+<div class="tnav">
+<div class="tdots"><button type="button" class="tdot" aria-label="Show recommendation 1" aria-current="true"></button><button type="button" class="tdot" aria-label="Show recommendation 2"></button></div>
+<div class="tbtns"><button type="button" class="tbtn" data-dir="-1" aria-label="Previous recommendation">&larr; Prev</button><button type="button" class="tbtn" data-dir="1" aria-label="Next recommendation">Next &rarr;</button></div>
+</div>
+<p class="tfoot"><span class="tcount">1 / 2</span><a href="https://www.linkedin.com/in/abdoki/details/recommendations/" target="_blank" rel="noopener">Read them in full on LinkedIn</a></p>
+</div>
 </div>
 </section>
+<script>
+(function(){var c=document.querySelector('.tcard');if(!c)return;var s=c.querySelectorAll('.tslide'),d=c.querySelectorAll('.tdot'),n=c.querySelector('.tcount'),i=0;
+function go(k){i=(k+s.length)%s.length;s.forEach(function(e,j){e.hidden=j!==i});d.forEach(function(e,j){if(j===i)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current')});n.textContent=(i+1)+' / '+s.length}
+c.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){go(i+ +b.dataset.dir)})});
+d.forEach(function(b,j){b.addEventListener('click',function(){go(j)})});
+var x=null;c.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x=null});
+c.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});})();
+</script>
 
 <section class="contact" id="contact">
 <div class="wrap">
